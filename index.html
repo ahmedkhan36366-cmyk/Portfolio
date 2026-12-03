@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ahmed  — Web Developer & Creator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #070708;
+      --card: #101113;
+      --card-border: #222428;
+      --lime: #ccff00;
+      --lime-hover: #b8e600;
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Space Grotesk', sans-serif;
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    #starfield {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(7, 7, 8, 0.82);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: #fff;
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+
+    .logo-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--lime);
+      color: #000;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-family: 'Syne', sans-serif;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--lime);
+    }
+
+    .menu-btn {
+      display: none;
+      background: #141518;
+      border: 1px solid var(--card-border);
+      color: #fff;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .mobile-menu {
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+      padding: 20px;
+      background: #0d0e10;
+      border-bottom: 1px solid var(--card-border);
+    }
+
+    .mobile-menu.open {
+      display: flex;
+    }
+
+    .mobile-menu a {
+      color: #fff;
+      text-decoration: none;
+      font-size: 1.05rem;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 26px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.2s, background 0.2s, border-color 0.2s;
+      border: none;
+      font-family: inherit;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-lime {
+      background: var(--lime);
+      color: #000;
+    }
+
+    .btn-lime:hover {
+      background: var(--lime-hover);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: #fff;
+      border: 1px solid var(--card-border);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--lime);
+      color: var(--lime);
+    }
+
+    /* Hero Section */
+    .hero {
+      position: relative;
+      padding: 70px 0 60px;
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .hero-title {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2.8rem, 7vw, 5rem);
+      line-height: 0.95;
+      letter-spacing: -1px;
+      margin-bottom: 18px;
+    }
+
+    .hero-title .outline-text {
+      display: block;
+      color: transparent;
+      -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.85);
+    }
+
+    .hero-subtitle {
+      color: var(--lime);
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .hero-desc {
+      color: var(--muted);
+      max-width: 520px;
+      margin-bottom: 28px;
+      font-size: 1.05rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 26px;
+    }
+
+    .hero-link {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .hero-link a {
+      color: #fff;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    .hero-link a:hover {
+      color: var(--lime);
+    }
+
+    /* Portrait + Neon Orbit */
+    .hero-visual {
+      position: relative;
+      display: grid;
+      place-items: center;
+      min-height: 360px;
+    }
+
+    .grid-floor {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(204, 255, 0, 0.14) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(204, 255, 0, 0.14) 1px, transparent 1px);
+      background-size: 38px 38px;
+      transform: perspective(400px) rotateX(60deg) translateY(60px);
+      mask-image: radial-gradient(circle, #000 35%, transparent 75%);
+      -webkit-mask-image: radial-gradient(circle, #000 35%, transparent 75%);
+      z-index: -1;
+    }
+
+    .avatar-wrap {
+      position: relative;
+      width: 270px;
+      height: auto;
+      border-radius: 24px;
+      overflow: hidden;
+      border: 1px solid rgba(204, 255, 0, 0.35);
+      background: linear-gradient(180deg, #16181c 0%, #090a0c 100%);
+      box-shadow: 0 0 50px rgba(204, 255, 0, 0.12);
+    }
+
+    .avatar-wrap img {
+      width: 100%;
+      height: auto;
+      display: block;
+    
+       
+      
+
+    
+      
+    }
+
+    .orbit-ring {
+      position: absolute;
+      width: 330px;
+      height: 105px;
+      border: 2px solid var(--lime);
+      border-radius: 50%;
+      transform: rotate(-14deg);
+      pointer-events: none;
+      box-shadow: 0 0 18px rgba(204, 255, 0, 0.45);
+      animation: pulseRing 4s ease-in-out infinite;
+    }
+
+    .orbit-ring.ring-2 {
+      border-color: rgba(255, 255, 255, 0.55);
+      transform: rotate(12deg);
+      box-shadow: none;
+      animation-delay: 1.5s;
+    }
+
+    @keyframes pulseRing {
+      0%, 100% { opacity: 0.75; transform: rotate(-14deg) scale(1); }
+      50% { opacity: 1; transform: rotate(-11deg) scale(1.03); }
+    }
+
+    /* Marquee Strip */
+    .marquee {
+      border-top: 1px solid var(--card-border);
+      border-bottom: 1px solid var(--card-border);
+      padding: 16px 0;
+      overflow: hidden;
+      background: rgba(16, 17, 19, 0.6);
+      margin: 20px 0 70px;
+    }
+
+    .marquee-track {
+      display: flex;
+      gap: 36px;
+      white-space: nowrap;
+      animation: scrollMarquee 20s linear infinite;
+      font-size: 1.15rem;
+      font-weight: 600;
+    }
+
+    .marquee-track span.star {
+      color: var(--lime);
+    }
+
+    @keyframes scrollMarquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* Section Headings */
+    section {
+      padding: 60px 0;
+    }
+
+    .eyebrow {
+      color: var(--lime);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2rem, 5vw, 3rem);
+      line-height: 1.1;
+      margin-bottom: 14px;
+    }
+
+    .section-sub {
+      color: var(--muted);
+      max-width: 580px;
+      margin-bottom: 40px;
+    }
+
+    /* Featured Project */
+    .project-card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 24px;
+      padding: 32px;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 32px;
+      align-items: center;
+      transition: border-color 0.25s;
+    }
+
+    .project-card:hover {
+      border-color: rgba(204, 255, 0, 0.45);
+    }
+
+    .project-preview {
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--card-border);
+      aspect-ratio: 16 / 10;
+      background: #17191d;
+    }
+
+    .project-preview img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.35s;
+    }
+
+    .project-card:hover .project-preview img {
+      transform: scale(1.04);
+    }
+
+    .project-num {
+      font-family: 'Syne', sans-serif;
+      font-size: 3rem;
+      line-height: 1;
+      color: transparent;
+      -webkit-text-stroke: 1.2px var(--lime);
+      margin-bottom: 8px;
+    }
+
+    .project-cat {
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin-bottom: 6px;
+    }
+
+    .project-title {
+      font-size: 1.8rem;
+      margin-bottom: 12px;
+    }
+
+    .project-desc {
+      color: var(--muted);
+      font-size: 0.98rem;
+      margin-bottom: 16px;
+    }
+
+    .project-highlights {
+      list-style: none;
+      margin-bottom: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      color: #d4d4d8;
+      font-size: 0.92rem;
+    }
+
+    .project-highlights li::before {
+      content: "✦ ";
+      color: var(--lime);
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .tag {
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--card-border);
+      font-size: 0.82rem;
+      color: #e4e4e7;
+      background: #141619;
+    }
+
+    /* Skills & Creator Stats */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-top: 24px;
+    }
+
+    .stat-box {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      padding: 24px;
+    }
+
+    .stat-num {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.9rem;
+      color: var(--lime);
+      margin-bottom: 4px;
+    }
+
+    .stat-label {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    /* About Section */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 24px;
+      padding: 28px;
+    }
+
+    .social-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--card-border);
+      text-decoration: none;
+      color: #fff;
+      transition: color 0.2s;
+    }
+
+    .social-row:last-child {
+      border-bottom: none;
+    }
+
+    .social-row:hover {
+      color: var(--lime);
+    }
+
+    .social-row span:last-child {
+      color: var(--lime);
+    }
+
+    /* Contact Section */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 28px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      background: #090a0c;
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--lime);
+    }
+
+    #form-status {
+      margin-top: 12px;
+      font-size: 0.9rem;
+      color: var(--lime);
+      display: none;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--card-border);
+      padding: 50px 0 36px;
+      margin-top: 50px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .footer-brand {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2.5rem, 9vw, 6rem);
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(255, 255, 255, 0.14);
+      line-height: 1;
+      margin-bottom: 24px;
+      user-select: none;
+    }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 860px) {
+      .nav-links { display: none; }
+      .menu-btn { display: inline-flex; }
+      .hero-grid, .project-card, .about-grid, .contact-grid {
+        grid-template-columns: 1fr;
+      }
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="starfield"></canvas>
+
+  <!-- Navbar -->
+  <header>
+    <div class="container nav-wrap">
+      <a href="#" class="logo">
+        <span class="logo-badge">A</span>
+        <span>Ahmed </span>
+      </a>
+      <nav class="nav-links">
+        <a href="#projects">Project</a>
+        <a href="#creator">Creator Work</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button class="menu-btn" id="menuBtn">☰ Menu</button>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#projects" onclick="toggleMenu()">Project</a>
+      <a href="#creator" onclick="toggleMenu()">Creator Work</a>
+      <a href="#about" onclick="toggleMenu()">About</a>
+      <a href="#contact" onclick="toggleMenu()">Contact</a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <h1 class="hero-title">
+          
+          <span class="outline-text"></span>
+        </h1>
+        <p class="hero-subtitle">Web Developer & AI Content Creator</p>
+        <p class="hero-desc">
+          I build responsive, modern websites with HTML, CSS, and JavaScript, and create engaging AI-powered short videos for social media growth.
+        </p>
+        <div class="hero-actions">
+          <a href="#projects" class="btn btn-lime">View My Project →</a>
+          <a href="#contact" class="btn btn-outline">Work With Me</a>
+        </div>
+        <p class="hero-link">
+          Looking for a junior developer or creator? <a href="#contact">Let's connect →</a>
+        </p>
+      </div>
+
+      <div class="hero-visual">
+        <div class="grid-floor"></div>
+        <div class="orbit-ring"></div>
+        <div class="orbit-ring ring-2"></div>
+        <div class="avatar-wrap">
+          <!-- Apni photo ka path yahan lagao (e.g., images/me.jpg) -->
+          <img src="WhatsApp Image 2026-12-03 at 11.30.22 PM.jpeg" alt="Ahmed " />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Scrolling Marquee -->
+  <div class="marquee">
+    <div class="marquee-track">
+      <span>Websites</span> <span class="star">✦</span>
+      <span>HTML / CSS / JS</span> <span class="star">✦</span>
+      <span>AI Short Videos</span> <span class="star">✦</span>
+      <span>Interactive UI</span> <span class="star">✦</span>
+      <span>Social Media Growth</span> <span class="star">✦</span>
+      <span>Websites</span> <span class="star">✦</span>
+      <span>HTML / CSS / JS</span> <span class="star">✦</span>
+      <span>AI Short Videos</span> <span class="star">✦</span>
+      <span>Interactive UI</span> <span class="star">✦</span>
+      <span>Social Media Growth</span> <span class="star">✦</span>
+    </div>
+  </div>
+
+  <!-- Featured Project -->
+  <section id="projects">
+    <div class="container">
+      <p class="eyebrow">Featured Project</p>
+      <h2 class="section-title">Live e-commerce build</h2>
+      <p class="section-sub">
+        Designed, coded, and deployed on GitHub Pages—focused on clean product presentation and direct customer ordering.
+      </p>
+
+      <div class="project-card">
+        <div class="project-preview">
+          <!-- Behtar hai apni Gaming Zone PC site ka screenshot le kar yahan laga do -->
+          <img src="https://images.unsplash.com/photo-1587202372775-e229f172b9d7?w=900&q=80" alt="Gaming Zone PC Store Preview" />
+        </div>
+        <div>
+          <div class="project-num">01</div>
+          <p class="project-cat">E-Commerce Store · Gaming Hardware</p>
+          <h3 class="project-title">Gaming Zone PC</h3>
+          <p class="project-desc">
+            A dedicated Gaming PC storefront showcasing custom high-end builds, hardware categories, and instant customer ordering.
+          </p>
+          <ul class="project-highlights">
+            <li>Category navigation: Pre Builds, Accessories, Graphic Cards & RGB Cases</li>
+            <li>Featured flagship PC showcase with full component specs & pricing</li>
+            <li>Direct "Order on WhatsApp" & floating WhatsApp chat integration</li>
+          </ul>
+          <div class="tags">
+            <span class="tag">HTML5</span>
+            <span class="tag">CSS3</span>
+            <span class="tag">JavaScript</span>
+            <span class="tag">WhatsApp Order</span>
+            <span class="tag">GitHub Pages</span>
+          </div>
+          <a href="https://ahmedkhan36366-cmyk.github.io/Gaming-Site/" target="_blank" rel="noopener noreferrer" class="btn btn-lime">
+            View Live Site ↗
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Creator Work & Stats -->
+  <section id="creator">
+    <div class="container">
+      <p class="eyebrow">Skills & Creator Work</p>
+      <h2 class="section-title">Frontend coding & AI content</h2>
+      <p class="section-sub">
+        Alongside web development, I produce AI-generated short videos, animated stories, and engaging content for social media channels.
+      </p>
+
+      <div class="tags">
+        <span class="tag">HTML5 & CSS3</span>
+        <span class="tag">JavaScript</span>
+        <span class="tag">AI Video Generation</span>
+        <span class="tag">Short-Form Storytelling</span>
+        <span class="tag">Social Media Growth</span>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-num">Live</div>
+          <div class="stat-label">Deployed on GitHub Pages</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">3+</div>
+          <div class="stat-label">Core Web Technologies</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">100%</div>
+          <div class="stat-label">Hands-On Code</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">Open</div>
+          <div class="stat-label">For Internships & Jobs</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about">
+    <div class="container">
+      <p class="eyebrow">About</p>
+      <h2 class="section-title">Developer first, creator alongside</h2>
+      <div class="about-grid">
+        <div class="card">
+          <p style="color: var(--muted); margin-bottom: 16px;">
+            I'm a web development student at Aptech Learning, focused on building clean, interactive websites using HTML, CSS, and JavaScript.
+          </p>
+          <p style="color: var(--muted);">
+            I combine frontend coding with modern AI tools to build fast, creative digital experiences. I'm currently open to internships, junior frontend roles, and freelance web projects.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3 style="margin-bottom: 10px;">Find me</h3>
+          <a href="https://github.com/ahmedkhan36366-cmyk" target="_blank" rel="noopener noreferrer" class="social-row"><span>GitHub</span><span>↗</span></a>
+          <a href="https://www.linkedin.com/in/ahmed-marketer-5489a5435?utm_source=share_via&utm_content=profile&utm_medium=member_android" class="social-row"><span>LinkedIn</span><span>↗</span></a>
+          <a href="https://www.facebook.com/ahmedkhan67224" class="social-row"><span>Facebook</span><span>↗</span></a>
+          <a href="https://youtube.com/@toonbite-shorts-4?si=7TAdm7fH0-ahmKjh" class="social-row"><span>YouTube</span><span>↗</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact">
+    <div class="container">
+      <p class="eyebrow">Contact</p>
+      <h2 class="section-title">Tell me what you need</h2>
+      <p class="section-sub">
+        Have a job opportunity, internship, or website project? Send a quick message below or email me directly at <strong style="color:#fff;">youremail@gmail.com</strong>.
+      </p>
+
+      <div class="contact-grid">
+        <div class="card">
+          <h3 style="margin-bottom: 10px;">Web Projects & Hiring</h3>
+          <p style="color: var(--muted); margin-bottom: 20px;">
+            Looking for a junior frontend developer or need a clean website? Let's discuss your requirements.
+          </p>
+          <a href="mailto:youremail@gmail.com" class="btn btn-lime">Email Me Directly →</a>
+        </div>
+
+        <form class="card" id="contactForm">
+          <div class="form-group">
+            <label for="type">Inquiry type</label>
+            <select id="type">
+              <option>Job / Internship Opportunity</option>
+              <option>Web Project</option>
+              <option>AI Video / Content Collaboration</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="name">Your name</label>
+            <input type="text" id="name" placeholder="Enter your name" required />
+          </div>
+          <div class="form-group">
+            <label for="email">Email address</label>
+            <input type="email" id="email" placeholder="name@example.com" required />
+          </div>
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" rows="4" placeholder="Write your message..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-lime" style="width: 100%;">Send message</button>
+          <p id="form-status">✓ Message sent! Thanks for reaching out.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-brand">AHMED </div>
+      <div class="footer-bottom">
+        <span>© 2026 Ahmed . Built with HTML, CSS & JS.</span>
+        <span>Karachi, Pakistan</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    function toggleMenu() {
+      mobileMenu.classList.toggle('open');
+    }
+    menuBtn.addEventListener('click', toggleMenu);
+
+    document.getElementById('contactForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const status = document.getElementById('form-status');
+      status.style.display = 'block';
+      this.reset();
+    });
+
+    const canvas = document.getElementById('starfield');
+    const ctx = canvas.getContext('2d');
+    let stars = [];
+
+    function resize() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      stars = Array.from({ length: 70 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 1.4 + 0.3,
+        speed: Math.random() * 0.25 + 0.05,
+        lime: Math.random() > 0.75
+      }));
+    }
+
+    function animate() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      stars.forEach(s => {
+        s.y -= s.speed;
+        if (s.y < 0) s.y = canvas.height;
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fillStyle = s.lime ? 'rgba(204, 255, 0, 0.55)' : 'rgba(255, 255, 255, 0.35)';
+        ctx.fill();
+      });
+      requestAnimationFrame(animate);
+    }
+
+    window.addEventListener('resize', resize);
+    resize();
+    animate();
+  </script>
+</body>
+</html>
