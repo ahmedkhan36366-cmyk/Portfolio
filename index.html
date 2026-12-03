@@ -322,7 +322,8 @@
       display: flex;
       gap: 36px;
       white-space: nowrap;
-      animation: scrollMarquee 20s linear infinite;
+      width: max-content;
+      animation: scrollMarquee 25s linear infinite;
       font-size: 1.15rem;
       font-weight: 600;
     }
@@ -595,11 +596,16 @@
     @media (max-width: 860px) {
       .nav-links { display: none; }
       .menu-btn { display: inline-flex; }
-      .hero-grid, .project-card, .about-grid, .contact-grid {
+      .hero-grid, .project-card, .about-grid, .contact-grid .marquee-track {
+        
         grid-template-columns: 1fr;
       }
       .stats-grid {
         grid-template-columns: repeat(2, 1fr);
+      }
+
+      .marquee-track{
+        animation-duration: 18s;
       }
     }
   </style>
